@@ -11,7 +11,8 @@ function PlacePage() {
   const place = getPlace(slug);
   const toggleCity = useTrips((s) => s.toggleCity);
   const selected = useTrips((s) => s.cities.includes(slug));
-  const notes = useTrips((s) => s.notes.filter((n) => n.slug === slug));
+  const notes = useTrips((s) => s.notes);
+  const cityNotes = notes.filter((n) => n.slug === slug);
   const addNote = useTrips((s) => s.addNote);
   const [author, setAuthor] = useState("");
   const [text, setText] = useState("");
@@ -106,7 +107,7 @@ function PlacePage() {
           </form>
           <ul className="mt-4 grid gap-2">
             {mounted &&
-              notes.map((note) => (
+              cityNotes.map((note) => (
                 <li key={note.id} className="rounded-2xl bg-paper-deep px-4 py-3 text-sm">
                   <p className="text-xs text-muted">{note.author}</p>
                   <p className="mt-1">{note.text}</p>
